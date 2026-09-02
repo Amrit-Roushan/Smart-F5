@@ -1,0 +1,104 @@
+{
+    "name": "smart-f5",
+    "displayName": "Smart F5",
+    "description": "Zero-config instant runner for C, C++, Java, and Python with F5 and Editor Run button.",
+    "version": "1.0.0",
+    "publisher": "Amrit",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Amrit/smart-f5"
+    },
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Other"
+    ],
+    "keywords": [
+        "f5",
+        "runner",
+        "c",
+        "cpp",
+        "java",
+        "python"
+    ],
+    "activationEvents": [
+        "onStartupFinished",
+        "onLanguage:cpp",
+        "onLanguage:c",
+        "onLanguage:java",
+        "onLanguage:python"
+    ],
+    "main": "./extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "smart-f5.run",
+                "title": "Smart F5: Build & Run",
+                "icon": "$(play)"
+            },
+            {
+                "command": "smart-f5.stop",
+                "title": "Smart F5: Stop Active Process",
+                "icon": "$(debug-stop)"
+            },
+            {
+                "command": "smart-f5.detectTools",
+                "title": "Smart F5: Detect Installed Compilers & Tools"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "smart-f5.run",
+                "key": "f5",
+                "when": "editorTextFocus && resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+            },
+            {
+                "command": "smart-f5.run",
+                "key": "ctrl+f5",
+                "when": "editorTextFocus && resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+            },
+            {
+                "command": "smart-f5.stop",
+                "key": "shift+f5",
+                "when": "editorTextFocus"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "smart-f5.run",
+                    "group": "navigation",
+                    "when": "editorLangId == 'cpp' || editorLangId == 'c' || editorLangId == 'java' || editorLangId == 'python' || resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "smart-f5.run",
+                    "group": "navigation@1",
+                    "when": "editorLangId == 'cpp' || editorLangId == 'c' || editorLangId == 'java' || editorLangId == 'python' || resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Smart F5",
+            "properties": {
+                "smartF5.saveBeforeRun": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Automatically save active document before building and running."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "package": "vsce package --no-dependencies"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.80.0",
+        "@vscode/vsce": "^3.2.1"
+    }
+}

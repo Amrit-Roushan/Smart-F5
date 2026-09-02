@@ -1,0 +1,13 @@
+.vscode/**
+.vscode-test/**
+node_modules/**
+.git/**
+*.vsix
+*.exe
+*.o
+*.obj
+*.class
+*.log
+*.tmp
+.DS_Store
+package-lock.json
