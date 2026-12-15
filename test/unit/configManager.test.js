@@ -141,6 +141,11 @@ test("ConfigManager: validates malformed settings without crashing", () => {
 
 test("ConfigManager integration: prefers valid configured tool, falls back when empty, errors when invalid", async () => {
     mock.reset();
+    const customPy = process.platform === "win32" ? "C:\\custom\\python.exe" : "/custom/python3";
+    const autoPy = process.platform === "win32" ? "C:\\auto\\python.exe" : "/auto/python3";
+    const missingPy = process.platform === "win32" ? "C:\\missing\\bad-python.exe" : "/missing/bad-python3";
+    const workPy = process.platform === "win32" ? "C:\\work\\app.py" : "/work/app.py";
+
     const pm = new ProcessManager();
     const spawned = [];
     pm.runStreaming = async (cmd, args, opts) => {
@@ -149,8 +154,8 @@ test("ConfigManager integration: prefers valid configured tool, falls back when 
     };
 
     const detector = new ToolDetector({
-        isExecutableWorking: async (exe) => exe === "C:\\custom\\python.exe" || exe === "C:\\auto\\python.exe",
-        findInPath: () => ["C:\\auto\\python.exe"]
+        isExecutableWorking: async (exe) => exe === customPy || exe === autoPy,
+        findInPath: () => [autoPy]
     });
 
     const em = new ExecutionManager({
@@ -160,22 +165,22 @@ test("ConfigManager integration: prefers valid configured tool, falls back when 
     });
 
     // 1. Valid configured tool preferred over auto-detected
-    mock.state.configs.smartF5.pythonPath = "C:\\custom\\python.exe";
-    mock.state.activeTextEditor = createEditor("C:\\work\\app.py", "python");
+    mock.state.configs.smartF5.pythonPath = customPy;
+    mock.state.activeTextEditor = createEditor(workPy, "python");
     await em.runActiveFile();
-    assert.equal(spawned[0].cmd, "C:\\custom\\python.exe");
+    assert.equal(spawned[0].cmd, customPy);
 
     // 2. Empty setting falls back to automatic detection
     mock.reset();
     mock.state.configs.smartF5.pythonPath = "";
-    mock.state.activeTextEditor = createEditor("C:\\work\\app.py", "python");
+    mock.state.activeTextEditor = createEditor(workPy, "python");
     await em.runActiveFile();
-    assert.equal(spawned[1].cmd, "C:\\auto\\python.exe");
+    assert.equal(spawned[1].cmd, autoPy);
 
     // 3. Configured but invalid path reports error clearly and does NOT run auto-detected tool
     mock.reset();
-    mock.state.configs.smartF5.pythonPath = "C:\\missing\\bad-python.exe";
-    mock.state.activeTextEditor = createEditor("C:\\work\\app.py", "python");
+    mock.state.configs.smartF5.pythonPath = missingPy;
+    mock.state.activeTextEditor = createEditor(workPy, "python");
     await em.runActiveFile();
     assert.equal(spawned.length, 2);
     assert.equal(mock.state.errorMessages.length, 1);

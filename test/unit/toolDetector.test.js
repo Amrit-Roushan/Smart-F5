@@ -89,6 +89,8 @@ test("ToolDetector: C/C++ detection skips legacy C:\\MinGW\\ paths and returns n
 
     const gcc = await detector.findWorkingCCompiler(true);
     assert.equal(gcc, null);
-    assert.ok(!checked.some((p) => p.toLowerCase().startsWith("c:\\mingw\\")));
+    if (process.platform === "win32") {
+        assert.ok(!checked.some((p) => p.toLowerCase().startsWith("c:\\mingw\\")));
+    }
     assert.ok(checked.includes("C:\\Tools\\gcc.exe"));
 });

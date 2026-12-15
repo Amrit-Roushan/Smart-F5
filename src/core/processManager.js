@@ -77,9 +77,6 @@ function waitForProcessExit(proc, timeoutMs) {
             cleanup();
             resolve(hasProcessExited(proc));
         }, timeoutMs);
-        if (typeof timer.unref === "function") {
-            timer.unref();
-        }
     });
 }
 

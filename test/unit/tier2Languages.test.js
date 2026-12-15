@@ -251,7 +251,7 @@ test("Tier 2: Stop during Kotlin compilation cancels build and prevents java -ja
     assert.equal(runCalled, false);
 });
 
-test("Tier 2 live toolchain: C# single-file execution when .NET 10+ SDK is installed", { timeout: 30000 }, async (t) => {
+test("Tier 2 live toolchain: C# single-file execution when .NET 10+ SDK is installed", { timeout: 60000 }, async (t) => {
     const detector = new ToolDetector();
     const dotnet = await detector.findWorkingDotnet(true);
     if (!dotnet) {

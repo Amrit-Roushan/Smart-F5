@@ -9,7 +9,7 @@ const platform = require("./platform");
  */
 function detectShellKind(shellPath, platformOverride) {
     if (shellPath) {
-        const base = path.basename(shellPath).toLowerCase();
+        const base = String(shellPath).split(/[\\/]/).pop().toLowerCase();
         if (base.includes("pwsh") || base.includes("powershell")) {
             return "powershell";
         }
