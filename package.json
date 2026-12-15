@@ -1,7 +1,7 @@
 {
     "name": "smart-f5",
     "displayName": "Smart F5",
-    "description": "Zero-config instant runner for C, C++, Java, and Python with F5 and Editor Run button.",
+    "description": "VS Code extension to build and run 15 programming languages from a single file, with toolchain detection, configurable execution, and Integrated Terminal support.",
     "version": "1.0.0",
     "publisher": "Amrit",
     "license": "MIT",
