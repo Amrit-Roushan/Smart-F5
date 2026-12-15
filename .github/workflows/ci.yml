@@ -3,10 +3,10 @@ name: CI
 on:
   push:
     branches:
-      - v2-development
+      - main
   pull_request:
     branches:
-      - v2-development
+      - main
 
 permissions:
   contents: read
