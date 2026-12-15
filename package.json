@@ -7,7 +7,7 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/Amrit/smart-f5"
+        "url": "https://github.com/Amrit-Roushan/Smart-F5"
     },
     "engines": {
         "vscode": "^1.80.0"
@@ -22,14 +22,37 @@
         "c",
         "cpp",
         "java",
-        "python"
+        "python",
+        "javascript",
+        "typescript",
+        "go",
+        "rust",
+        "nodejs",
+        "csharp",
+        "php",
+        "kotlin",
+        "swift",
+        "ruby",
+        "r",
+        "dart"
     ],
     "activationEvents": [
         "onStartupFinished",
         "onLanguage:cpp",
         "onLanguage:c",
         "onLanguage:java",
-        "onLanguage:python"
+        "onLanguage:python",
+        "onLanguage:javascript",
+        "onLanguage:typescript",
+        "onLanguage:go",
+        "onLanguage:rust",
+        "onLanguage:csharp",
+        "onLanguage:php",
+        "onLanguage:kotlin",
+        "onLanguage:swift",
+        "onLanguage:ruby",
+        "onLanguage:r",
+        "onLanguage:dart"
     ],
     "main": "./extension.js",
     "contributes": {
@@ -53,17 +76,17 @@
             {
                 "command": "smart-f5.run",
                 "key": "f5",
-                "when": "editorTextFocus && resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+                "when": "editorTextFocus && resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py|js|mjs|cjs|ts|mts|cts|go|rs|cs|php|kt|kts|swift|rb|r|dart)$/i"
             },
             {
                 "command": "smart-f5.run",
                 "key": "ctrl+f5",
-                "when": "editorTextFocus && resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+                "when": "editorTextFocus && resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py|js|mjs|cjs|ts|mts|cts|go|rs|cs|php|kt|kts|swift|rb|r|dart)$/i"
             },
             {
                 "command": "smart-f5.stop",
                 "key": "shift+f5",
-                "when": "editorTextFocus"
+                "when": "editorTextFocus && !inDebugMode && resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py|js|mjs|cjs|ts|mts|cts|go|rs|cs|php|kt|kts|swift|rb|r|dart)$/i"
             }
         ],
         "menus": {
@@ -71,14 +94,14 @@
                 {
                     "command": "smart-f5.run",
                     "group": "navigation",
-                    "when": "editorLangId == 'cpp' || editorLangId == 'c' || editorLangId == 'java' || editorLangId == 'python' || resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+                    "when": "editorLangId == 'cpp' || editorLangId == 'c' || editorLangId == 'java' || editorLangId == 'python' || editorLangId == 'javascript' || editorLangId == 'typescript' || editorLangId == 'go' || editorLangId == 'rust' || editorLangId == 'csharp' || editorLangId == 'php' || editorLangId == 'kotlin' || editorLangId == 'swift' || editorLangId == 'ruby' || editorLangId == 'r' || editorLangId == 'dart' || resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py|js|mjs|cjs|ts|mts|cts|go|rs|cs|php|kt|kts|swift|rb|r|dart)$/i"
                 }
             ],
             "editor/context": [
                 {
                     "command": "smart-f5.run",
                     "group": "navigation@1",
-                    "when": "editorLangId == 'cpp' || editorLangId == 'c' || editorLangId == 'java' || editorLangId == 'python' || resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py)$/i"
+                    "when": "editorLangId == 'cpp' || editorLangId == 'c' || editorLangId == 'java' || editorLangId == 'python' || editorLangId == 'javascript' || editorLangId == 'typescript' || editorLangId == 'go' || editorLangId == 'rust' || editorLangId == 'csharp' || editorLangId == 'php' || editorLangId == 'kotlin' || editorLangId == 'swift' || editorLangId == 'ruby' || editorLangId == 'r' || editorLangId == 'dart' || resourceExtname =~ /\\.(c|cpp|cc|cxx|h|hpp|java|py|js|mjs|cjs|ts|mts|cts|go|rs|cs|php|kt|kts|swift|rb|r|dart)$/i"
                 }
             ]
         },
@@ -89,16 +112,229 @@
                     "type": "boolean",
                     "default": true,
                     "description": "Automatically save active document before building and running."
+                },
+                "smartF5.runInTerminal": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Run programs in the VS Code Integrated Terminal to allow interactive standard input (stdin)."
+                },
+                "smartF5.cCompilerPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the C compiler (gcc / clang). Leave empty for automatic detection."
+                },
+                "smartF5.cppCompilerPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the C++ compiler (g++ / clang++). Leave empty for automatic detection."
+                },
+                "smartF5.javaCompilerPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Java compiler (javac). Leave empty for automatic detection."
+                },
+                "smartF5.javaRuntimePath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Java runtime (java). Leave empty for automatic detection."
+                },
+                "smartF5.pythonPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Python interpreter. Leave empty for automatic detection."
+                },
+                "smartF5.nodePath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Node.js executable. Leave empty for automatic detection."
+                },
+                "smartF5.typescriptRunnerPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to an installed TypeScript runner (tsx or ts-node). Leave empty for automatic detection."
+                },
+                "smartF5.goPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Go executable. Leave empty for automatic detection."
+                },
+                "smartF5.rustCompilerPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Rust compiler (rustc). Leave empty for automatic detection."
+                },
+                "smartF5.dotnetPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the .NET SDK executable (dotnet). Requires .NET 10+ for single-file C# execution."
+                },
+                "smartF5.phpPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the PHP executable. Leave empty for automatic detection."
+                },
+                "smartF5.kotlinCompilerPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Kotlin compiler (kotlinc). Leave empty for automatic detection."
+                },
+                "smartF5.swiftPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Swift executable. Leave empty for automatic detection."
+                },
+                "smartF5.rubyPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Ruby executable. Leave empty for automatic detection."
+                },
+                "smartF5.rscriptPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Rscript executable. Leave empty for automatic detection."
+                },
+                "smartF5.dartPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to the Dart SDK executable (dart). Leave empty for automatic detection."
+                },
+                "smartF5.cCppCompilerArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments appended to gcc/g++ during C/C++ compilation."
+                },
+                "smartF5.javaCompilerArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments appended to javac during Java compilation."
+                },
+                "smartF5.pythonArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to the Python interpreter after -u and before the script path."
+                },
+                "smartF5.nodeArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to Node.js before the script path."
+                },
+                "smartF5.typescriptArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to the TypeScript runner before the script path."
+                },
+                "smartF5.goArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to 'go run' before the Go file path."
+                },
+                "smartF5.rustCompilerArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments appended to rustc during Rust compilation."
+                },
+                "smartF5.csharpArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to 'dotnet run' before the C# file path."
+                },
+                "smartF5.phpArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to PHP before the script path."
+                },
+                "smartF5.kotlinCompilerArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to kotlinc during Kotlin compilation or script execution."
+                },
+                "smartF5.swiftArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to Swift before the script path."
+                },
+                "smartF5.rubyArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to Ruby before the script path."
+                },
+                "smartF5.rArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to Rscript before the script path."
+                },
+                "smartF5.dartArgs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Additional arguments passed to 'dart run' before the Dart file path."
+                },
+                "smartF5.buildOutputDir": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional build output directory for compiled C/C++ executables and Java .class files. Supports ${workspaceFolder}, ${fileDirname}, and ${fileBasenameNoExtension}. Leave empty to output beside the source file."
+                },
+                "smartF5.env": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "default": {},
+                    "description": "Optional runtime environment variables (string-to-string map) merged into the execution environment."
                 }
             }
         }
     },
     "scripts": {
-        "package": "vsce package --no-dependencies"
+        "package": "vsce package --no-dependencies",
+        "test": "node --test test/unit/*.test.js",
+        "test:integration": "node test/integration/runTest.js"
     },
     "devDependencies": {
         "@types/node": "^20.0.0",
         "@types/vscode": "^1.80.0",
+        "@vscode/test-electron": "^3.1.0",
         "@vscode/vsce": "^3.2.1"
     }
 }

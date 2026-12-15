@@ -1,7 +1,11 @@
 .vscode/**
 .vscode-test/**
+.github/**
 node_modules/**
 .git/**
+docs/**
+test/**
+.gitignore
 *.vsix
 *.exe
 *.o
