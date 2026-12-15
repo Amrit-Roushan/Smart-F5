@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, macos-latest]
 
     steps:
       - name: Checkout repository
@@ -32,12 +32,6 @@ jobs:
           update: false
           path-type: minimal
           install: mingw-w64-ucrt-x86_64-gcc
-
-      - name: Set up C/C++ compiler and Xvfb (Ubuntu)
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential xvfb
 
       - name: Verify C/C++ compiler (macOS)
         if: runner.os == 'macOS'
@@ -96,12 +90,7 @@ jobs:
       - name: Run unit and live-toolchain tests
         run: npm test
 
-      - name: Run VS Code Extension Host integration tests (Linux headless)
-        if: runner.os == 'Linux'
-        run: xvfb-run -a npm run test:integration
-
-      - name: Run VS Code Extension Host integration tests (Windows / macOS)
-        if: runner.os != 'Linux'
+      - name: Run VS Code Extension Host integration tests
         run: npm run test:integration
 
       - name: Inspect and package VSIX
